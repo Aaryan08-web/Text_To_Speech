@@ -1,0 +1,6 @@
+{
+  "name": "Cadence",
+  "description": "Every book has a voice. An intelligent audiobook studio with chapter-by-chapter explanations and expressive narration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

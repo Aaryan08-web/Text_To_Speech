@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #08070d;
+  --bg-secondary: #100d18;
+  --bg-elevated: #171222;
+  --accent-primary: #8b5cf6;
+  --accent-secondary: #a78bfa;
+  --accent-lavender: #c4b5fd;
+  --text-primary: #f8f7fc;
+  --text-secondary: #a6a0b5;
+  --text-muted: #716b80;
+  --border-subtle: #292337;
+
+  /* shadcn semantic mappings */
+  --background: 252 30% 4%;
+  --foreground: 250 45% 98%;
+  --card: 256 30% 7%;
+  --card-foreground: 250 45% 98%;
+  --popover: 258 31% 10%;
+  --popover-foreground: 250 45% 98%;
+  --primary: 258 90% 66%;
+  --primary-foreground: 250 45% 98%;
+  --secondary: 258 28% 12%;
+  --secondary-foreground: 250 45% 98%;
+  --muted: 258 20% 14%;
+  --muted-foreground: 258 14% 66%;
+  --accent: 258 28% 14%;
+  --accent-foreground: 250 45% 98%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 250 45% 98%;
+  --border: 258 22% 18%;
+  --input: 258 22% 18%;
+  --ring: 258 90% 66%;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+.font-display {
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.font-editorial {
+  font-family: "DM Serif Display", Georgia, serif;
+}
+
+.font-sans-body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Restrained scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08070d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #292337;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d3452;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

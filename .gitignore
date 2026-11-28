@@ -1,0 +1,31 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Database archives
+*.zip
+
+# Node dependencies
+node_modules/
+
+# Build files
+dist/
+build/
+coverage/
+
+# Python cache
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Python virtual environments
+venv/
+.venv/
+
+# User-uploaded books and generated audio
+storage/books/*
+storage/audio/*
+
+# Local AI Studio prompt
+public/assets/aistudio/Paste_November_28__2026_-_12_24AM_34bcc247

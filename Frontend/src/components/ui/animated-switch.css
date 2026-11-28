@@ -1,0 +1,185 @@
+/*
+From Uiverse.io by MuhammadHasann - https://uiverse.io/MuhammadHasann/nasty-moth-15
+MIT License, Copyright (c) MuhammadHasann (Muhammad Hasan)
+*/
+
+.uiverse-nav-toggle-cont {
+  --uiverse-primary: #8b5cf6;
+  --uiverse-secondary: #4c1d95;
+  --uiverse-light: #f8f7fc;
+  --uiverse-dark: #100d18;
+  --uiverse-gray: #292337;
+
+  position: relative;
+  z-index: 10;
+  width: fit-content;
+  height: 44px;
+  border-radius: 9999px;
+}
+
+.uiverse-nav-toggle-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.uiverse-nav-toggle-label {
+  --gap: 5px;
+  --width: 44px;
+
+  cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem;
+  width: calc((var(--width) + var(--gap)) * 1.85);
+  height: 100%;
+  background-color: var(--uiverse-dark);
+  border: 1px solid #3c3450;
+  border-bottom: 0;
+  border-radius: 9999px;
+  box-sizing: content-box;
+  transition: all 0.3s ease-in-out;
+}
+
+.uiverse-nav-toggle-input:focus-visible + .uiverse-nav-toggle-label {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 4px;
+}
+
+.uiverse-nav-toggle-label::before {
+  content: "";
+  position: absolute;
+  z-index: -10;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% + 1rem);
+  height: calc(100% + 1rem);
+  background-color: rgba(23, 18, 34, 0.85);
+  border: 1px solid #292337;
+  border-bottom: 0;
+  border-radius: 9999px;
+  transition: all 0.3s ease-in-out;
+}
+
+.uiverse-nav-toggle-label::after {
+  content: "";
+  position: absolute;
+  z-index: -10;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(
+    circle at 50% -100%,
+    rgba(139, 92, 246, 0.45) 0%,
+    rgba(16, 13, 24, 1) 80%
+  );
+  border-radius: 9999px;
+}
+
+.uiverse-nav-toggle-cont .uiverse-nav-toggle-label .uiverse-nav-cont-icon {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--width);
+  height: 44px;
+  background-image: radial-gradient(
+    circle at 50% 0%,
+    #3d3354 0%,
+    var(--uiverse-gray) 100%
+  );
+  border: 1px solid #594b78;
+  border-bottom: 0;
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 -0.15rem 0.15rem var(--uiverse-primary),
+    inset 0 0 0.5rem 0.75rem var(--uiverse-secondary);
+  transition: transform 0.3s ease-in-out, background-image 0.3s ease-in-out;
+  overflow: clip;
+}
+
+.uiverse-nav-cont-icon .uiverse-nav-sparkle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: calc(var(--width) * 1px);
+  aspect-ratio: 1;
+  background-color: #c4b5fd;
+  border-radius: 50%;
+  transform-origin: 50% 50%;
+  rotate: calc(1deg * var(--deg));
+  transform: translate(-50%, -50%);
+  animation: uiverse-nav-sparkle calc(100s / var(--duration)) linear
+    calc(0s / var(--duration)) infinite;
+}
+
+@keyframes uiverse-nav-sparkle {
+  to {
+    width: calc(var(--width) * 0.5px);
+    transform: translate(2000%, -50%);
+  }
+}
+
+.uiverse-nav-cont-icon .uiverse-nav-icon {
+  width: 1rem;
+  fill: var(--uiverse-light);
+}
+
+.uiverse-nav-toggle-cont[data-checked="true"] .uiverse-nav-toggle-label {
+  background-color: rgba(23, 18, 34, 0.25);
+  border: 1px solid #6d48c7;
+  border-bottom: 0;
+}
+
+.uiverse-nav-toggle-cont[data-checked="true"] .uiverse-nav-toggle-label::before {
+  box-shadow: 0 1rem 2.2rem -1.2rem rgba(139, 92, 246, 0.75);
+}
+
+.uiverse-nav-toggle-cont[data-checked="true"]
+  .uiverse-nav-toggle-label
+  .uiverse-nav-cont-icon {
+  overflow: visible;
+  background-image: radial-gradient(
+    circle at 50% 0%,
+    #6d28d9 0%,
+    var(--uiverse-primary) 100%
+  );
+  border: 1px solid #a78bfa;
+  border-bottom: 0;
+  transform: translateX(calc((var(--gap) * 1.4) + 84%)) rotate(-225deg);
+}
+
+.uiverse-nav-toggle-cont[data-checked="true"]
+  .uiverse-nav-toggle-label
+  .uiverse-nav-cont-icon
+  .uiverse-nav-sparkle {
+  z-index: -10;
+  width: calc(var(--width) * 1.5px);
+  background-color: #a78bfa;
+  animation: uiverse-nav-sparkle-active calc(100s / var(--duration)) linear
+    calc(10s / var(--duration)) infinite;
+}
+
+@keyframes uiverse-nav-sparkle-active {
+  to {
+    width: calc(var(--width) * 1px);
+    transform: translate(5000%, -50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uiverse-nav-cont-icon .uiverse-nav-sparkle {
+    animation: none !important;
+  }
+}
