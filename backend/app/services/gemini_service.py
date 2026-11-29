@@ -46,12 +46,13 @@ class GeminiService:
         self.settings = get_settings()
 
     def _get_client(self) -> genai.Client:
-        if not self.settings.gemini_api_key:
+        key = self.settings.gemini_api_key
+        if not key or key in ("your_key_here", "your_api_key_here", "placeholder"):
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail="GEMINI_API_KEY is not configured on the backend.",
+                detail="GEMINI_API_KEY is not configured on the backend. Please set a valid key in backend/.env.",
             )
-        return genai.Client(api_key=self.settings.gemini_api_key)
+        return genai.Client(api_key=key)
 
     async def _generate_with_retry(self, prompt: str) -> str:
         client = self._get_client()

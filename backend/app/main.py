@@ -33,8 +33,13 @@ app.include_router(audio.router, prefix=API_PREFIX)
 
 @app.get(f"{API_PREFIX}/health", tags=["Health"])
 def health_check() -> dict[str, object]:
+    gemini_ready = bool(settings.gemini_api_key) and settings.gemini_api_key not in (
+        "your_key_here",
+        "your_api_key_here",
+        "placeholder",
+    )
     return {
         "status": "ok",
         "tts_configured": settings.tts_provider not in ("", "unconfigured"),
-        "gemini_configured": bool(settings.gemini_api_key),
+        "gemini_configured": gemini_ready,
     }

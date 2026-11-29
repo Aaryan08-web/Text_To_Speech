@@ -2,6 +2,8 @@ import os
 import sys
 import uuid
 from datetime import datetime, timezone
+from unittest.mock import patch
+from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
@@ -113,3 +115,17 @@ def test_unauthenticated_protected_route():
 
     response = client.get("/api/v1/library")
     assert response.status_code == 401
+
+def test_google_oauth_missing_config():
+    """Verify that unconfigured Google OAuth credentials raise 503 with a clear explanation."""
+    from app.services.google_auth import build_google_authorization_url
+    with patch("app.services.google_auth.get_settings") as mock_settings:
+        mock_settings.return_value.google_client_id = ""
+        mock_settings.return_value.google_client_secret = ""
+        try:
+            build_google_authorization_url("state123", "challenge123")
+            assert False, "Expected HTTPException"
+        except HTTPException as exc:
+            assert exc.status_code == 503
+            assert "Google OAuth is not configured on the backend" in exc.detail
+

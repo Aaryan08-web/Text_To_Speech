@@ -11,10 +11,14 @@ GOOGLE_USERINFO_URL = "https://openidconnect.googleapis.com/v1/userinfo"
 
 def build_google_authorization_url(state: str, code_challenge: str) -> str:
     settings = get_settings()
-    if not settings.google_client_id or not settings.google_client_secret:
+    if (
+        not settings.google_client_id
+        or not settings.google_client_secret
+        or settings.google_client_id in ("your_google_oauth_client_id", "your_client_id_here", "placeholder")
+    ):
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Google OAuth is not configured. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET.",
+            detail="Google OAuth is not configured on the backend. Please set valid GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in backend/.env.",
         )
 
     params = {
@@ -33,6 +37,15 @@ def build_google_authorization_url(state: str, code_challenge: str) -> str:
 
 async def exchange_code_for_userinfo(code: str, code_verifier: str) -> dict:
     settings = get_settings()
+    if (
+        not settings.google_client_id
+        or not settings.google_client_secret
+        or settings.google_client_id in ("your_google_oauth_client_id", "your_client_id_here", "placeholder")
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Google OAuth is not configured on the backend. Please set valid GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in backend/.env.",
+        )
     async with httpx.AsyncClient(timeout=15.0) as client:
         token_resp = await client.post(
             GOOGLE_TOKEN_URL,
