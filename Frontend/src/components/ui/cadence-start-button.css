@@ -1,0 +1,69 @@
+/* From Uiverse.io by adamgiebl - https://uiverse.io/adamgiebl/new-bird-34 */
+.cadence-start-button {
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+  color: #FFFFFF;
+  font-family: inherit;
+  padding: 0.35em;
+  padding-left: 1.5em;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 9999px;
+  border: 1px solid rgba(196, 181, 253, 0.35);
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  box-shadow: 0 4px 16px 0 rgba(139, 92, 246, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  position: relative;
+  height: 3.1em;
+  padding-right: 3.6em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.cadence-start-button:hover {
+  box-shadow: 0 6px 24px 0 rgba(139, 92, 246, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  border-color: rgba(196, 181, 253, 0.6);
+  transform: translateY(-1px);
+}
+
+.cadence-start-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px 0 rgba(139, 92, 246, 0.3);
+}
+
+.cadence-start-button .cadence-start-button__icon {
+  background: #FFFFFF;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.35em;
+  width: 2.35em;
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px rgba(109, 40, 217, 0.25);
+  right: 0.38em;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cadence-start-button:hover .cadence-start-button__icon {
+  width: calc(100% - 0.76em);
+}
+
+.cadence-start-button .cadence-start-button__icon svg {
+  width: 1.15em;
+  height: 1.15em;
+  transition: transform 0.3s ease;
+  color: #6D28D9;
+}
+
+.cadence-start-button:hover .cadence-start-button__icon svg {
+  transform: translateX(0.15em);
+}
+
+.cadence-start-button:active .cadence-start-button__icon {
+  transform: scale(0.96);
+}

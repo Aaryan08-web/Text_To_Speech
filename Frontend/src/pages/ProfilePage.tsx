@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { LogOut, User as UserIcon, ShieldCheck } from "lucide-react";
 import { StudioLayout } from "@/components/layout/StudioLayout";
 import { Button } from "@/components/ui/button";
+import { BackButton } from "@/components/ui/back-button";
 import { useAuth } from "@/contexts/AuthContext";
 
 export const ProfilePage: React.FC = () => {
@@ -11,19 +12,22 @@ export const ProfilePage: React.FC = () => {
 
   const handleLogout = async () => {
     await logout();
-    navigate("/login");
+    navigate("/", { replace: true });
   };
 
   return (
     <StudioLayout>
       <div className="max-w-xl mx-auto space-y-8">
-        <div>
-          <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#F8F7FC] tracking-tight">
-            Profile
-          </h1>
-          <p className="text-sm text-[#A6A0B5] mt-2">
-            Manage your account session and authentication details.
-          </p>
+        <div className="flex items-start gap-4">
+          <BackButton fallback="/app" className="mt-1 shrink-0" />
+          <div>
+            <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#F8F7FC] tracking-tight">
+              Profile
+            </h1>
+            <p className="text-sm text-[#A6A0B5] mt-2">
+              Manage your account session and authentication details.
+            </p>
+          </div>
         </div>
 
         {user ? (

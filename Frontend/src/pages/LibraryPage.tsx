@@ -11,6 +11,7 @@ import {
 import { StudioLayout } from "@/components/layout/StudioLayout";
 import { BookCard } from "@/components/library/BookCard";
 import { Button } from "@/components/ui/button";
+import { BackButton } from "@/components/ui/back-button";
 import { apiClient, ApiError } from "@/services/api";
 import { useAuth } from "@/contexts/AuthContext";
 import type { Book } from "@/types";
@@ -57,13 +58,16 @@ export const LibraryPage: React.FC = () => {
       <div className="space-y-8">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#F8F7FC] tracking-tight">
-              My Library
-            </h1>
-            <p className="text-sm text-[#A6A0B5] mt-2">
-              Your uploaded books, chapter transcriptions, and AI explanations.
-            </p>
+          <div className="flex items-start gap-4">
+            <BackButton fallback="/app" className="mt-1 shrink-0" />
+            <div>
+              <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#F8F7FC] tracking-tight">
+                My Library
+              </h1>
+              <p className="text-sm text-[#A6A0B5] mt-2">
+                Your uploaded books, chapter transcriptions, and AI explanations.
+              </p>
+            </div>
           </div>
 
           <Button asChild>

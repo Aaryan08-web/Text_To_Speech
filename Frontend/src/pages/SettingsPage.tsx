@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { StudioLayout } from "@/components/layout/StudioLayout";
 import { Button } from "@/components/ui/button";
+import { BackButton } from "@/components/ui/back-button";
 import { PLAYBACK_SPEEDS } from "@/config/brand";
 import { useAuth } from "@/contexts/AuthContext";
 import { useAudioPlayer } from "@/contexts/AudioPlayerContext";
@@ -60,14 +61,17 @@ export const SettingsPage: React.FC = () => {
   return (
     <StudioLayout>
       <div className="max-w-2xl mx-auto space-y-8">
-        <div>
-          <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#F8F7FC] tracking-tight">
-            Settings
-          </h1>
-          <p className="text-sm text-[#A6A0B5] mt-2">
-            Configure your default narration voice, style, and playback
-            behavior.
-          </p>
+        <div className="flex items-start gap-4">
+          <BackButton fallback="/app" className="mt-1 shrink-0" />
+          <div>
+            <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#F8F7FC] tracking-tight">
+              Settings
+            </h1>
+            <p className="text-sm text-[#A6A0B5] mt-2">
+              Configure your default narration voice, style, and playback
+              behavior.
+            </p>
+          </div>
         </div>
 
         {/* Preferred Voice */}

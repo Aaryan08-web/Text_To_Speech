@@ -74,14 +74,14 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({
   const handleLogout = async () => {
     await logout();
     onOpenChange(false);
-    navigate("/login");
+    navigate("/", { replace: true });
   };
 
   return (
     <div
       ref={containerRef}
       className={cn(
-        "fixed top-4 left-4 sm:top-6 sm:left-6 z-50 transition-opacity duration-300",
+        "fixed top-3.5 left-3.5 sm:top-5 sm:left-5 z-50 transition-opacity duration-300",
         controlsVisible || isOpen
           ? "opacity-100 pointer-events-auto"
           : "opacity-0 pointer-events-none sm:opacity-100 sm:pointer-events-auto"

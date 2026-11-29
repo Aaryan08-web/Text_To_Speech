@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
-  ArrowLeft,
   BookOpen,
   Sparkles,
   Play,
@@ -11,6 +10,7 @@ import {
 } from "lucide-react";
 import { StudioLayout } from "@/components/layout/StudioLayout";
 import { Button } from "@/components/ui/button";
+import { BackButton } from "@/components/ui/back-button";
 import { useAudioPlayer } from "@/contexts/AudioPlayerContext";
 import { apiClient, ApiError } from "@/services/api";
 import type { Book, Chapter, ListeningMode } from "@/types";
@@ -119,13 +119,10 @@ export const BookDetailsPage: React.FC = () => {
     <StudioLayout>
       <div className="space-y-8">
         <div>
-          <Link
-            to="/library"
-            className="inline-flex items-center gap-2 text-xs text-[#A6A0B5] hover:text-[#F8F7FC] transition-colors mb-4"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Library</span>
-          </Link>
+          <div className="flex items-center gap-3 mb-5">
+            <BackButton fallback="/library" label="Back to Library" />
+            <span className="text-xs text-[#A6A0B5] font-medium">Back to Library</span>
+          </div>
 
           {loading ? (
             <div className="rounded-2xl bg-[#100D18] border border-[#292337] p-12 flex items-center justify-center gap-3">

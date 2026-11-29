@@ -3,6 +3,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  --font-primary: "Figtree", sans-serif;
+  --font-display: "Lora", serif;
+
   --bg-primary: #08070d;
   --bg-secondary: #100d18;
   --bg-elevated: #171222;
@@ -41,13 +44,16 @@
   html {
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: var(--font-primary);
+    font-optical-sizing: auto;
     color-scheme: dark;
   }
 
   body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
+    font-family: var(--font-primary);
+    font-optical-sizing: auto;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -56,24 +62,28 @@
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
-    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    letter-spacing: -0.02em;
+  .display-font,
+  .font-display,
+  .font-editorial {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
   }
 }
 
-.font-display {
-  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-
+h1,
+h2,
+h3,
+.display-font,
+.font-display,
 .font-editorial {
-  font-family: "DM Serif Display", Georgia, serif;
+  font-family: var(--font-display) !important;
+  font-optical-sizing: auto;
 }
 
 .font-sans-body {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-primary) !important;
+  font-optical-sizing: auto;
 }
 
 .tabular-nums {

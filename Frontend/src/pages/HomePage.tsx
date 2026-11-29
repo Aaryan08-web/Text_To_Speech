@@ -1,7 +1,6 @@
 import React, { useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { FileAudio, Library, FileText, X } from "lucide-react";
+import { FileText, X } from "lucide-react";
 import { StudioLayout } from "@/components/layout/StudioLayout";
 import { VoicePoweredOrb } from "@/components/ui/voice-powered-orb";
 import { AudioPlayerBar } from "@/components/audio/AudioPlayerBar";
@@ -46,7 +45,7 @@ export const HomePage: React.FC = () => {
 
         {/* Top-right restrained actions */}
         <div
-          className={`relative z-20 flex items-center justify-end gap-2.5 px-4 sm:px-8 pt-5 transition-opacity duration-300 ${
+          className={`relative z-20 min-h-[44px] flex items-center justify-end gap-2.5 px-4 sm:px-8 pt-5 transition-opacity duration-300 ${
             controlsVisible ? "opacity-100" : "opacity-0 pointer-events-none sm:opacity-100 sm:pointer-events-auto"
           }`}
         >
@@ -76,34 +75,18 @@ export const HomePage: React.FC = () => {
               </span>
             </Button>
           )}
-
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => localAudioInputRef.current?.click()}
-          >
-            <FileAudio className="w-3.5 h-3.5 text-[#A78BFA]" />
-            <span>Load Audio</span>
-          </Button>
-
-          <Button asChild size="sm" variant="ghost">
-            <Link to="/library">
-              <Library className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Library</span>
-            </Link>
-          </Button>
         </div>
 
         {/* Central Immersive Visualizer Stage */}
         <div
           onClick={handleStageTap}
-          className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-6 cursor-pointer sm:cursor-default select-none"
+          className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-4 cursor-pointer sm:cursor-default select-none"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[400px] lg:h-[400px] flex items-center justify-center"
+            className="relative w-72 h-72 sm:w-[368px] sm:h-[368px] lg:w-[455px] lg:h-[455px] flex items-center justify-center"
           >
             <VoicePoweredOrb
               analyserNode={analyserNode}
@@ -116,20 +99,20 @@ export const HomePage: React.FC = () => {
             />
           </motion.div>
 
-          <div className="mt-4 text-center max-w-md px-4">
-            <p className="font-display text-lg sm:text-xl font-medium text-[#F8F7FC] tracking-tight">
-              {currentTrack ? currentTrack.bookTitle : "Listening Studio"}
-            </p>
-            <p className="text-xs sm:text-sm text-[#A6A0B5] mt-1">
-              {currentTrack
-                ? `${currentTrack.chapterTitle} · ${
-                    listeningMode === "ai_explanation"
-                      ? "AI Chapter Explanation"
-                      : "Complete Audiobook"
-                  }${voiceActive && isPlaying ? " · Active narration" : ""}`
-                : "Upload a book in your library or load an audio file to experience the visualizer."}
-            </p>
-          </div>
+          {currentTrack && (
+            <div className="mt-5 text-center max-w-md px-4">
+              <p className="font-display text-lg sm:text-xl font-medium text-[#F8F7FC] tracking-tight">
+                {currentTrack.bookTitle}
+              </p>
+              <p className="text-xs sm:text-sm text-[#A6A0B5] mt-1">
+                {currentTrack.chapterTitle} ·{" "}
+                {listeningMode === "ai_explanation"
+                  ? "AI Chapter Explanation"
+                  : "Complete Audiobook"}
+                {voiceActive && isPlaying ? " · Active narration" : ""}
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Bottom Docked Audio Player */}

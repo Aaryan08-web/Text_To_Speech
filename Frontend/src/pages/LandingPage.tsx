@@ -1,10 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Headphones, ArrowRight } from "lucide-react";
+import { Headphones } from "lucide-react";
 import { BRAND_CONFIG } from "@/config/brand";
-import { Button } from "@/components/ui/button";
 import { LandingFluidBackground } from "@/components/ui/landing-fluid-background";
+import { CadenceStartButton } from "@/components/ui/cadence-start-button";
 
 export const LandingPage: React.FC = () => {
   return (
@@ -26,16 +26,10 @@ export const LandingPage: React.FC = () => {
           </span>
         </Link>
 
-        <div className="flex items-center gap-6 shrink-0">
-          <Link
-            to="/app"
-            className="text-sm text-[#A6A0B5] hover:text-[#F8F7FC] transition-colors whitespace-nowrap"
-          >
-            Studio
-          </Link>
+        <div className="flex items-center gap-4 shrink-0">
           <Link
             to="/login"
-            className="text-sm font-medium text-[#F8F7FC] hover:text-[#C4B5FD] transition-colors whitespace-nowrap"
+            className="text-sm font-medium text-[#F8F7FC] hover:text-[#C4B5FD] transition-colors whitespace-nowrap px-4 py-2 rounded-full border border-transparent hover:border-[#292337]/60 hover:bg-[#171222]/40"
           >
             Log in
           </Link>
@@ -65,13 +59,10 @@ export const LandingPage: React.FC = () => {
             {BRAND_CONFIG.description}
           </p>
 
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button asChild size="lg" className="rounded-full px-8">
-              <Link to="/signup">
-                <span>Get Started</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </Button>
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5">
+            <CadenceStartButton to="/signup">
+              Get Started
+            </CadenceStartButton>
 
             <Link
               to="/login"
